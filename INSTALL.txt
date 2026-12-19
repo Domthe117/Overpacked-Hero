@@ -1,0 +1,21 @@
+OVERPACKED HERO — Desktop (Electron) 36.0
+Exact same game as the browser version, packaged as a Windows app.
+
+1. Unzip this folder somewhere permanent (e.g. C:\Games\OVERPACKED HERO).
+2. Double-click "Create Desktop Shortcut.bat" once.
+3. Launch OVERPACKED HERO from your desktop. It opens fullscreen at your
+   monitor's native resolution (32:9 super ultrawide supported). F11 toggles
+   fullscreen.
+4. Your browser save is seeded on first launch (Isolda, Legion 1669).
+   After that the save lives on this PC:
+   %APPDATA%\overpacked-hero-desktop\save.json  (with .bak backup)
+   Desktop and browser saves are separate from then on; backup codes in
+   Settings move progress between them.
+5. Controller: Xbox pad supported — left stick moves a menu cursor,
+   A clicks, B/Esc back, triggers/bumpers/face buttons cast skills,
+   left-stick click cycles manual skill keys. Keyboard/mouse unchanged.
+6. Auto-updates: built in (electron-updater). It activates once an update
+   host is configured; until then the game simply plays normally.
+   Updates download in the background, install on close, and back up
+   your save before installing.
+Unsigned build: if SmartScreen warns, choose More info -> Run anyway.

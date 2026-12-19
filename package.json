@@ -11,7 +11,6 @@
       "preload.js",
       "game/**/*",
       "package.json",
-      "seed-save.json",
       "updater.js",
       "update-config.json"
     ],
@@ -60,7 +59,7 @@
     "start": "electron .",
     "dist:win:publish": "electron-builder --win nsis --publish always"
   },
-  "version": "35.1.0",
+  "version": "36.0.0",
   "dependencies": {
     "electron-updater": "^6.8.11"
   }

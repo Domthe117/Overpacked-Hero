@@ -1,6 +1,6 @@
 # OVERPACKED HERO — Desktop (Electron)
 
-Exact current browser game (35.1, `client/dist` of the live Space) in an
+Exact current browser game (36.0, `client/dist` of the live Space) in an
 Electron shell. No rebuild, no Godot. Loopback server serves the game and
 answers its save actions locally (`userData/save.json`, rolling `.bak`,
 first-launch seed from Domingo's browser save).

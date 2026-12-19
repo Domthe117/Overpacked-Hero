@@ -1,0 +1,7 @@
+node_modules/
+release/
+dist/
+*.log
+# Personal/local data — never commit
+seed-save.json
+screenshot-*.png
