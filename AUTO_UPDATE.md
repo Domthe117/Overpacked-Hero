@@ -31,14 +31,12 @@ Local alternative on a Windows machine:
 contents write on the repo.
 
 ## Caveats
-- Auto-update installs via the **NSIS installer** target. The current
-  35.1.0 shipped artifact is a zip (wine broken on the build VM), so
-  the first NSIS release must be installed once manually; after that,
-  updates are automatic. Older zip builds can be pointed at the feed
-  by dropping `update-config.json` (this folder's copy) into
-  `%APPDATA%\overpacked-hero-desktop\`, but zip/portable builds still
-  cannot self-install — NSIS is the self-updating form.
+- Auto-update installs via the **NSIS installer** target. The first
+  NSIS release (36.0.0, 2026-12-19) must be installed once manually;
+  after that, updates are automatic. Zip/portable builds cannot
+  self-install — NSIS is the self-updating form.
 - Unsigned installer: SmartScreen may warn on first manual install.
-- The game source (`game/`, ~2,033 assets) must be in the repo (or
-  synced by CI) before the workflow can build a real release; the
-  workflow alone does not contain the game.
+- The game source (`game/`, 2,034 files) is committed to the repo;
+  sync it from the live browser build before tagging each release.
+  `seed-save.json` (personal save) is never committed or bundled in
+  CI builds; existing installs keep their userData save.
