@@ -1,0 +1,65 @@
+name: Release OVERPACKED HERO Desktop
+
+# Publishes the Electron desktop build to GitHub Releases, which is the
+# auto-updater feed (Domthe117/Overpacked-Hero). electron-builder uploads
+# latest.yml + NSIS Setup.exe + .blockmap; installed copies check this
+# feed on boot and every 4h, download in the background, install on quit.
+#
+# Trigger: push a version tag matching package.json, e.g. v35.2.0
+#   git tag v35.2.0 && git push origin v35.2.0
+# Or run manually from the Actions tab (workflow_dispatch).
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify tag matches package version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
+            echo "Tag $TAG_VERSION != package.json $PKG_VERSION" >&2
+            exit 1
+          fi
+
+      - name: Verify game assets are present
+        shell: bash
+        run: |
+          if [ ! -f game/index.html ] || [ -z "$(ls -A game/assets 2>/dev/null)" ]; then
+            echo "game/ assets missing. Sync the browser build into game/ before tagging a release (see AUTO_UPDATE.md)." >&2
+            exit 1
+          fi
+
+      - name: Icon fallback when binary icon is not in the repo
+        shell: bash
+        run: |
+          if [ ! -f build/icon.ico ]; then
+            node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json'));if(p.build&&p.build.win)delete p.build.win.icon;fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
+            echo "build/icon.ico absent; using default Electron icon for this CI build."
+          fi
+
+      - name: Build NSIS installer and publish to GitHub Releases
+        run: npx electron-builder --win nsis --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
