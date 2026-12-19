@@ -1,0 +1,21 @@
+# OVERPACKED HERO — Desktop (Electron)
+
+Exact current browser game (35.1, `client/dist` of the live Space) in an
+Electron shell. No rebuild, no Godot. Loopback server serves the game and
+answers its save actions locally (`userData/save.json`, rolling `.bak`,
+first-launch seed from Domingo's browser save).
+
+- Fullscreen at native resolution (32:9 verified 3840x1080), F11 toggle
+- Xbox controller mapped to game keys + stick cursor (preload.js)
+- Auto-updater: electron-updater, **GitHub Releases provider**
+  (Domthe117/Overpacked-Hero). Checks 15s after boot then every 4h,
+  downloads in background, installs on quit, in-game banner, pre-update
+  save snapshots (last 3 kept), no downgrades. See `AUTO_UPDATE.md`;
+  `.github/workflows/release.yml` builds + publishes the NSIS installer
+  on a version tag. First NSIS release installs manually once (current
+  artifact is a zip); after that updates are automatic.
+- NSIS installer config is ready (desktop + start-menu shortcuts) but
+  building it on this Linux VM needs working wine (broken here: Bad system
+  call); the shipped artifact is the Windows zip + shortcut .bat. Build
+  NSIS on Windows or a wine-capable machine: `npm run dist:win`.
+- Unsigned: SmartScreen may warn (More info -> Run anyway).

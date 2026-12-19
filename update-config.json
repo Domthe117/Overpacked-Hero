@@ -1,0 +1,8 @@
+{
+  "_note": "Auto-updater feed: GitHub Releases Domthe117/Overpacked-Hero (public, no client token). feedUrl kept for older generic-provider builds: GitHub serves latest.yml from releases/latest/download/. userData override wins.",
+  "provider": "github",
+  "owner": "Domthe117",
+  "repo": "Overpacked-Hero",
+  "checkIntervalHours": 4,
+  "feedUrl": "https://github.com/Domthe117/Overpacked-Hero/releases/latest/download/"
+}
