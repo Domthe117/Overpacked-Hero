@@ -1,4 +1,4 @@
-OVERPACKED HERO — Desktop (Electron) 36.0
+OVERPACKED HERO 42.0 PC FIRST — Desktop (Electron) package 42.0.1
 Exact same game as the browser version, packaged as a Windows app.
 
 1. Unzip this folder somewhere permanent (e.g. C:\Games\OVERPACKED HERO).
@@ -6,8 +6,8 @@ Exact same game as the browser version, packaged as a Windows app.
 3. Launch OVERPACKED HERO from your desktop. It opens fullscreen at your
    monitor's native resolution (32:9 super ultrawide supported). F11 toggles
    fullscreen.
-4. Your browser save is seeded on first launch (Isolda, Legion 1669).
-   After that the save lives on this PC:
+4. No personal save is bundled. Existing installs keep their save; fresh installs start clean.
+   The save lives on this PC:
    %APPDATA%\overpacked-hero-desktop\save.json  (with .bak backup)
    Desktop and browser saves are separate from then on; backup codes in
    Settings move progress between them.

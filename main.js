@@ -1,6 +1,6 @@
 // OVERPACKED HERO desktop shell.
 // Serves the exact current browser build (game/ = client/dist of the live
-// Space, 35.1) over a loopback HTTP server and answers the game's save
+// Space, 42.0 PC FIRST; desktop package 42.0.1) over a loopback HTTP server and answers the game's save
 // actions locally, so the save lives on this PC in userData/save.json.
 const { app, BrowserWindow, screen, Menu, shell } = require("electron");
 const http = require("http");

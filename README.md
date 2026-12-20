@@ -1,9 +1,9 @@
 # OVERPACKED HERO — Desktop (Electron)
 
-Exact current browser game (36.0, `client/dist` of the live Space) in an
+OVERPACKED HERO 42.0 PC FIRST (desktop package 42.0.1, `client/dist` of the live Space) in an
 Electron shell. No rebuild, no Godot. Loopback server serves the game and
 answers its save actions locally (`userData/save.json`, rolling `.bak`,
-first-launch seed from Domingo's browser save).
+no personal seed save bundled; existing userData save preserved).
 
 - Fullscreen at native resolution (32:9 verified 3840x1080), F11 toggle
 - Xbox controller mapped to game keys + stick cursor (preload.js)
