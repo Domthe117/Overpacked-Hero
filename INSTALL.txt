@@ -1,4 +1,4 @@
-OVERPACKED HERO 45.0 ETERNA RAID ENGINE SLICE — Desktop (Electron) package 45.0.0
+OVERPACKED HERO 45.1 PLANETS, TEAR, AND NAKAMI UNLAGGED — Desktop (Electron) package 45.1.0
 Exact same game as the browser version, packaged as a Windows app.
 
 1. Unzip this folder somewhere permanent (e.g. C:\Games\OVERPACKED HERO).
