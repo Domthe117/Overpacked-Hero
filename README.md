@@ -1,6 +1,6 @@
 # OVERPACKED HERO — Desktop (Electron)
 
-OVERPACKED HERO 43.0 ETERNA — THE ULTRA RAID (desktop package 43.0.0, `client/dist` of the live Space, synced 2026-12-20; published v43.0.0 for Domingo monitor test) in an
+OVERPACKED HERO 43.1 ETERNA — FINISHED AND FINDABLE (desktop package 43.1.0, `client/dist` of the live Space, synced 2026-12-20; published v43.1.0 for Domingo monitor test) in an
 Electron shell. No rebuild, no Godot. Loopback server serves the game and
 answers its save actions locally (`userData/save.json`, rolling `.bak`,
 no personal seed save bundled; existing userData save preserved).
