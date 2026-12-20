@@ -45,7 +45,7 @@
       }
     ]
   },
-  "description": "OVERPACKED HERO 44.0 ETERNA BENCHMARK SLICE \u2014 desktop (Electron) offline build",
+  "description": "OVERPACKED HERO 45.0 ETERNA RAID ENGINE SLICE \u2014 desktop (Electron) offline build",
   "devDependencies": {
     "electron": "^33.2.1",
     "electron-builder": "^25.1.8"
@@ -59,7 +59,7 @@
     "start": "electron .",
     "dist:win:publish": "electron-builder --win nsis --publish always"
   },
-  "version": "44.0.0",
+  "version": "45.0.0",
   "dependencies": {
     "electron-updater": "^6.8.11"
   }

@@ -1,6 +1,6 @@
 # OVERPACKED HERO — Desktop (Electron)
 
-OVERPACKED HERO 44.0 ETERNA BENCHMARK SLICE (desktop package 44.0.0, `client/dist` of the live Space, synced 2026-12-20; published v44.0.0 for Domingo monitor test) in an
+OVERPACKED HERO 45.0 ETERNA RAID ENGINE SLICE (desktop package 45.0.0, `client/dist` of the live Space, synced 2026-12-20; published v45.0.0 for Domingo monitor test) in an
 Electron shell. No rebuild, no Godot. Loopback server serves the game and
 answers its save actions locally (`userData/save.json`, rolling `.bak`,
 no personal seed save bundled; existing userData save preserved).

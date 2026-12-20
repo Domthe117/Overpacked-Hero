@@ -1,4 +1,4 @@
-OVERPACKED HERO 43.0 ETERNA — THE ULTRA RAID — Desktop (Electron) package 43.0.0
+OVERPACKED HERO 45.0 ETERNA RAID ENGINE SLICE — Desktop (Electron) package 45.0.0
 Exact same game as the browser version, packaged as a Windows app.
 
 1. Unzip this folder somewhere permanent (e.g. C:\Games\OVERPACKED HERO).
