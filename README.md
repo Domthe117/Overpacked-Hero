@@ -1,6 +1,6 @@
 # OVERPACKED HERO — Desktop (Electron)
 
-OVERPACKED HERO 45.1 PLANETS, TEAR, AND NAKAMI UNLAGGED (desktop package 45.1.0, `client/dist` of the live Space, synced 2026-12-20; published v45.1.0 for Domingo monitor test) in an
+OVERPACKED HERO 46.0 ETERNA — VOID AND ARMORED, ONE CONTINUOUS FIGHT (desktop package 46.0.0, `client/dist` of the live Space, synced 2026-12-20; published v46.0.0 for Domingo monitor test) in an
 Electron shell. No rebuild, no Godot. Loopback server serves the game and
 answers its save actions locally (`userData/save.json`, rolling `.bak`,
 no personal seed save bundled; existing userData save preserved).
