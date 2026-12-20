@@ -1,4 +1,4 @@
-OVERPACKED HERO 42.0 PC FIRST — Desktop (Electron) package 42.0.1
+OVERPACKED HERO 43.0 ETERNA — THE ULTRA RAID — Desktop (Electron) package 43.0.0
 Exact same game as the browser version, packaged as a Windows app.
 
 1. Unzip this folder somewhere permanent (e.g. C:\Games\OVERPACKED HERO).
