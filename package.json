@@ -46,7 +46,7 @@
       }
     ]
   },
-  "description": "OVERPACKED HERO 50.2 ALPHA, SHARP \u2014 desktop (Electron) offline build",
+  "description": "OVERPACKED HERO 50.2.1 ALPHA SHARP hotfix - desktop (Electron) offline build",
   "devDependencies": {
     "electron": "^33.2.1",
     "electron-builder": "^25.1.8"
@@ -60,7 +60,7 @@
     "start": "electron .",
     "dist:win:publish": "electron-builder --win nsis --publish always"
   },
-  "version": "50.2.0",
+  "version": "50.2.1",
   "dependencies": {
     "electron-updater": "^6.8.11"
   }

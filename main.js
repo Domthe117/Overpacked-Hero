@@ -63,7 +63,8 @@ function startServer() {
       const url = new URL(req.url, "http://127.0.0.1");
       if (req.method === "POST" && url.pathname.endsWith("/actions")) {
         let body = "";
-        req.on("data", (c) => { body += c; if (body.length > 16_000_000) req.destroy(); // endgame saves outgrew the old 4MB cap });
+        // endgame saves outgrew the old 4MB cap
+        req.on("data", (c) => { body += c; if (body.length > 16_000_000) req.destroy(); });
         req.on("end", () => handleAction(body, res));
         return;
       }
