@@ -1,4 +1,4 @@
-OVERPACKED HERO 46.0 ETERNA — VOID AND ARMORED, ONE CONTINUOUS FIGHT — Desktop (Electron) package 46.0.0
+OVERPACKED HERO 47.0 ALPHA — TWIN BLADES — Desktop (Electron) package 47.0.0
 Exact same game as the browser version, packaged as a Windows app.
 
 1. Unzip this folder somewhere permanent (e.g. C:\Games\OVERPACKED HERO).
