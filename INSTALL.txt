@@ -1,4 +1,4 @@
-OVERPACKED HERO 47.0 ALPHA — TWIN BLADES — Desktop (Electron) package 47.0.0
+OVERPACKED HERO 47.1 ALPHA — THE BOX IS GONE — Desktop (Electron) package 47.1.0
 Exact same game as the browser version, packaged as a Windows app.
 
 1. Unzip this folder somewhere permanent (e.g. C:\Games\OVERPACKED HERO).
