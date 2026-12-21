@@ -1,11 +1,35 @@
-// OVERPACKED HERO desktop shell.
-// Serves the exact current browser build (game/ = client/dist of the live
-// Space, 42.0 PC FIRST; desktop package 42.0.1) over a loopback HTTP server and answers the game's save
-// actions locally, so the save lives on this PC in userData/save.json.
+// OVERPACKED HERO desktop shell (50.1).
+// Serves the exact current browser build (game/ = client/dist of the
+// live Space) over a loopback HTTP server and answers the game's save
+// actions from save.json in userData — the file is the source of truth.
+//
+// 50.1 SAVE-RESET FIX: this server used listen(0), a random port every
+// launch. The page origin changed every launch, so its IndexedDB /
+// localStorage was empty every time, and because the game treated
+// Electron as "no save API" it never read save.json either: fresh hero
+// on every launch/update. Now the port is FIXED (stable origin), the
+// app name is pinned (stable %APPDATA% folder), and saveVault.js
+// guards/repairs save.json, including recovering the real hero from
+// the old per-port Chromium storage.
 const { app, BrowserWindow, screen, Menu, shell } = require("electron");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { createVault } = require("./saveVault");
+
+// Pin the app name BEFORE anything reads userData, so the save home is
+// %APPDATA%\overpacked-hero-desktop on every version, forever.
+app.setName("overpacked-hero-desktop");
+if (!app.requestSingleInstanceLock()) app.quit();
+
+let vault = null;
+function getVault() {
+  if (!vault) {
+    vault = createVault(app.getPath("userData"));
+    vault.bootSnapshot(); // pre-boot snapshot, before any write
+  }
+  return vault;
+}
 
 const GAME_DIR = path.join(__dirname, "game");
 const MIME = {
@@ -17,39 +41,8 @@ const MIME = {
   ".woff": "font/woff", ".woff2": "font/woff2", ".ttf": "font/ttf",
 };
 
-function saveFile() { return path.join(app.getPath("userData"), "save.json"); }
-
-function readSave() {
-  // First launch: seed from Domingo's browser save bundled with the app,
-  // so the desktop version continues his exact progress. Later launches
-  // always use the local save (seed never overwrites).
-  try {
-    if (!fs.existsSync(saveFile())) {
-      const seed = path.join(__dirname, "seed-save.json");
-      if (fs.existsSync(seed)) {
-        fs.mkdirSync(path.dirname(saveFile()), { recursive: true });
-        fs.copyFileSync(seed, saveFile());
-      }
-    }
-  } catch {}
-  try {
-    const raw = fs.readFileSync(saveFile(), "utf8");
-    const parsed = JSON.parse(raw);
-    return { data: typeof parsed.data === "string" ? parsed.data : null,
-             updatedAt: parsed.updatedAt || null };
-  } catch { return { data: null, updatedAt: null }; }
-}
-
-function writeSave(data) {
-  const file = saveFile();
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  // Keep one rolling backup of the previous save before overwriting.
-  try { if (fs.existsSync(file)) fs.copyFileSync(file, file + ".bak"); } catch {}
-  const tmp = file + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify({ data, updatedAt: new Date().toISOString() }));
-  fs.renameSync(tmp, file);
-  return { ok: true, bytes: data.length };
-}
+function readSave() { return getVault().getSave(); }
+function writeSave(data, force) { return getVault().putSave(data, !!force); }
 
 function handleAction(body, res) {
   let payload;
@@ -57,7 +50,7 @@ function handleAction(body, res) {
   let data;
   if (payload.action === "getSave") data = readSave();
   else if (payload.action === "putSave" && typeof payload.args?.data === "string")
-    data = writeSave(payload.args.data);
+    data = writeSave(payload.args.data, payload.args.force);
   else data = { error: "unknown action" };
   const out = JSON.stringify({ data });
   res.writeHead(200, { "content-type": "application/json" });
@@ -70,7 +63,7 @@ function startServer() {
       const url = new URL(req.url, "http://127.0.0.1");
       if (req.method === "POST" && url.pathname.endsWith("/actions")) {
         let body = "";
-        req.on("data", (c) => { body += c; if (body.length > 4_000_000) req.destroy(); });
+        req.on("data", (c) => { body += c; if (body.length > 16_000_000) req.destroy(); // endgame saves outgrew the old 4MB cap });
         req.on("end", () => handleAction(body, res));
         return;
       }
@@ -87,7 +80,22 @@ function startServer() {
         res.end(buf);
       });
     });
-    server.listen(0, "127.0.0.1", () => resolve(server.address().port));
+    // FIXED port = stable origin = browser storage survives launches.
+    // Fall forward a few ports if something else holds ours, random
+    // only as a last resort (the save file still protects progress).
+    const tryPort = (port, left) => {
+      const onError = () => {
+        server.removeListener("error", onError);
+        if (left > 0) tryPort(port + 1, left - 1);
+        else server.listen(0, "127.0.0.1", () => resolve(server.address().port));
+      };
+      server.once("error", onError);
+      server.listen(port, "127.0.0.1", () => {
+        server.removeListener("error", onError);
+        resolve(server.address().port);
+      });
+    };
+    tryPort(47821, 20);
   });
 }
 
