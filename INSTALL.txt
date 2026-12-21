@@ -1,6 +1,6 @@
-OVERPACKED HERO 50.2.2 ONE CLICK, REAL SHORTCUT — Desktop (Windows)
+OVERPACKED HERO 51.0 PIXI EVERYWHERE, NO BOXES — Desktop (Windows)
 
-1. Download OVERPACKED-HERO-Setup-50.2.2.exe and double-click it ONCE.
+1. Download OVERPACKED-HERO-Setup-51.0.0.exe and double-click it ONCE.
    It installs silently — no setup wizard, no choices — puts a real
    OVERPACKED HERO shortcut on your desktop and in the Start Menu,
    and launches the game.
