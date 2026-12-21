@@ -16,12 +16,14 @@
       "update-config.json"
     ],
     "nsis": {
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
       "oneClick": false,
       "perMachine": false,
-      "shortcutName": "OVERPACKED HERO"
+      "shortcutName": "OVERPACKED HERO",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
     },
     "portable": {
       "artifactName": "OVERPACKED-HERO-${version}-portable.${ext}"
@@ -60,7 +62,7 @@
     "start": "electron .",
     "dist:win:publish": "electron-builder --win nsis --publish always"
   },
-  "version": "50.2.1",
+  "version": "50.2.2",
   "dependencies": {
     "electron-updater": "^6.8.11"
   }
