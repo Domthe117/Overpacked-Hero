@@ -78,7 +78,7 @@ function initUpdater(app, getWin) {
   autoUpdater.on("update-downloaded", (info) => {
     backupSaveBeforeUpdate(app);
     banner(getWin(),
-      `✔ Update ${info.version} ready — it installs when you close the game. Save backed up.`,
+      `✔ Update ${info.version} ready — it installs silently when you close the game. No setup, save backed up.`,
       true);
   });
   autoUpdater.on("error", (err) =>

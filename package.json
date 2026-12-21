@@ -16,14 +16,14 @@
       "update-config.json"
     ],
     "nsis": {
-      "allowToChangeInstallationDirectory": false,
+      "oneClick": true,
+      "perMachine": false,
       "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
-      "oneClick": false,
-      "perMachine": false,
       "shortcutName": "OVERPACKED HERO",
       "runAfterFinish": true,
-      "deleteAppDataOnUninstall": false
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "OVERPACKED-HERO-Setup-${version}.${ext}"
     },
     "portable": {
       "artifactName": "OVERPACKED-HERO-${version}-portable.${ext}"
@@ -48,7 +48,7 @@
       }
     ]
   },
-  "description": "OVERPACKED HERO 50.2.1 ALPHA SHARP hotfix - desktop (Electron) offline build",
+  "description": "OVERPACKED HERO 50.2.2 ONE CLICK, REAL SHORTCUT - desktop (Electron) offline build",
   "devDependencies": {
     "electron": "^33.2.1",
     "electron-builder": "^25.1.8"

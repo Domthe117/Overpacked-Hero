@@ -31,6 +31,38 @@ function getVault() {
   return vault;
 }
 
+// 50.2.2 ONE CLICK, REAL SHORTCUT: Domingo had to run setup every
+// launch and asked for an actual desktop shortcut. The installer is
+// one-click/silent now and always creates the shortcut; this is the
+// belt to its braces — on every packaged Windows launch, if the
+// desktop (or Start Menu) shortcut is missing, recreate it pointing
+// at the installed exe. Create-if-missing only, never overwrites,
+// never blocks boot.
+function ensureShortcuts() {
+  if (process.platform !== "win32" || !app.isPackaged) return;
+  const targets = [];
+  try { targets.push(path.join(app.getPath("desktop"), "OVERPACKED HERO.lnk")); } catch {}
+  try {
+    targets.push(path.join(
+      app.getPath("appData"),
+      "Microsoft", "Windows", "Start Menu", "Programs",
+      "OVERPACKED HERO.lnk"));
+  } catch {}
+  for (const link of targets) {
+    try {
+      if (fs.existsSync(link)) continue;
+      fs.mkdirSync(path.dirname(link), { recursive: true });
+      shell.writeShortcutLink(link, "create", {
+        target: process.execPath,
+        cwd: path.dirname(process.execPath),
+        icon: process.execPath,
+        iconIndex: 0,
+        description: "OVERPACKED HERO",
+      });
+    } catch {}
+  }
+}
+
 const GAME_DIR = path.join(__dirname, "game");
 const MIME = {
   ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
@@ -150,6 +182,7 @@ async function createWindow() {
 }
 
 app.whenReady().then(async () => {
+  ensureShortcuts();
   await createWindow();
   try { require("./updater").initUpdater(app, () => win); } catch {}
 });
